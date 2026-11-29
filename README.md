@@ -14,6 +14,27 @@ This repository and its release contain **no ROM archives, ROM chips, pre-extrac
 - German/English UI, Classic/HD graphics, proportional Original/4:3/16:9/21:9/32:9 Windows layouts.
 - Up to 20 seconds of rewind and three persistent save slots.
 
+## Screenshots
+
+These are actual gameplay captures after a local user-ROM import. They are documentation images, not distributed ROM files or runtime asset packs.
+
+<table>
+<tr><th>Barrels — Classic</th><th>Conveyors — Classic</th></tr>
+<tr><td><img src="docs/screenshots/01-barrels-classic.png" width="330" alt="Classic barrel stage"></td><td><img src="docs/screenshots/02-conveyors-classic.png" width="330" alt="Classic conveyor stage"></td></tr>
+<tr><th>Elevators — Classic</th><th>Rivets — Classic</th></tr>
+<tr><td><img src="docs/screenshots/03-elevators-classic.png" width="330" alt="Classic elevator stage"></td><td><img src="docs/screenshots/04-rivets-classic.png" width="330" alt="Classic rivet stage"></td></tr>
+</table>
+
+### HD widescreen
+
+![HD widescreen with an undistorted central playfield](docs/screenshots/05-hd-widescreen.png)
+
+### German / English settings
+
+<img src="docs/screenshots/06-language-settings.png" width="330" alt="English picture and language menu">
+
+See the [complete gallery](docs/SCREENSHOTS.md) and [development and improvements](docs/DEVELOPMENT.md) for details on gameplay, level design, audio, controls, graphics, rewind, saves and installer work.
+
 ## Quick controls
 
 Arrows/WASD move and climb; Space jumps; Enter starts; P pauses. F7 or gamepad Select opens picture/language settings. F3 maps a controller. Hold R/LB to rewind. F4/RB opens saves; F5 saves, F8 loads, F6 changes slot. Start resumes a loaded game.
