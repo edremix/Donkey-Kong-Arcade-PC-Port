@@ -1,2 +1,35 @@
-# Donkey-Kong-Arcade-PC-Port
-Standalone arcade reimplementation by edremix. ROM-free source and Windows installer; requires a user-supplied supported dkong.zip. No ROMs or extracted game assets are distributed.
+# Donkey Kong Arcade PC-Port by edremix
+
+ROM-free public edition, version 1.0.2. An independent Godot reimplementation, not an emulator.
+
+## Download and install
+
+Get the **Windows installer without ROM** from [Releases](https://github.com/edremix/Donkey-Kong-Arcade-PC-Port/releases/latest). Supply your own supported US dkong.zip during installation. The installer validates chip hashes and converts static graphics, palettes, layouts and music locally; it never executes ROM code. No network access is needed during setup.
+
+This repository and its release contain **no ROM archives, ROM chips, pre-extracted gameplay graphics/layout tables, pre-rendered game music, character icon artwork or historical sound recordings**. The public app icon is an original generic arcade-cabinet drawing. Walking audio is synthesized by the game. The existing Android build is not published because it already embeds ROM-derived assets.
+
+## Features
+
+- All four stage types, controller mapping and Bluetooth/USB gamepad support.
+- German/English UI, Classic/HD graphics, proportional Original/4:3/16:9/21:9/32:9 Windows layouts.
+- Up to 20 seconds of rewind and three persistent save slots.
+
+## Quick controls
+
+Arrows/WASD move and climb; Space jumps; Enter starts; P pauses. F7 or gamepad Select opens picture/language settings. F3 maps a controller. Hold R/LB to rewind. F4/RB opens saves; F5 saves, F8 loads, F6 changes slot. Start resumes a loaded game.
+
+## Requirements
+
+Windows 10/11 x64, OpenGL 3.3 and .NET Framework 4.5+ for setup. The ROM-free installer temporarily bundles Node.js for offline conversion, then removes it. See [installation](docs/INSTALLATION.md), [setup](docs/SETUP.md) and [supported ROM hashes](docs/ROM-REQUIREMENTS.md).
+
+## Build
+
+Godot 4.5.1 with Windows export templates is required. Run scripts/Build-Game.ps1 with your Godot and Windows template paths; the output is build/DonkeyKong.exe. It intentionally cannot play until the user's ROM has been imported into an adjacent assets folder. To create the installer, run scripts/Build-Installer.ps1 with the game executable and a Node.js binary plus its complete matching license. No ROM is used to build the public artifacts.
+
+For local development only, extract the required chips from your own archive into a private directory and run node installer/import-rom.cjs PRIVATE_CHIP_DIR game. This generates ignored game/assets files. Never commit generated data or your ROM. The export preset excludes generated gameplay assets even after local testing.
+
+Run node scripts/audit-no-rom.cjs before publishing. Generated files, ROMs, keys, build outputs and installed data are ignored by Git. No previous project history is copied into this repository.
+
+## Scope and notices
+
+Enemy AI, exact arcade timing, cutscenes and some effects differ from the original. The project is not affiliated with or endorsed by Nintendo. The credit above identifies this reimplementation's author; it does not claim ownership of the original game. Original game data must be supplied separately. Godot and Node.js licenses accompany the installer. No license for original game assets is granted by this repository.
