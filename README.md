@@ -4,6 +4,8 @@ ROM-free public edition, version 1.0.2. An independent Godot reimplementation, n
 
 <a href="https://www.buymeacoffee.com/edremix" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
+[![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/J3J51IXR7B)
+
 ## Download and install
 
 Get the **Windows installer without ROM** from [Releases](https://github.com/edremix/Donkey-Kong-Arcade-PC-Port/releases/latest). Supply your own supported US dkong.zip during installation. The installer validates chip hashes and converts static graphics, palettes, layouts and music locally; it never executes ROM code. No network access is needed during setup.
