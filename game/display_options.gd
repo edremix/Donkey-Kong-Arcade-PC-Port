@@ -1,8 +1,9 @@
 extends RefCounted
+const DataPaths = preload("res://data_paths.gd")
 const RATIOS=[0.0,4.0/3,16.0/9,21.0/9,32.0/9]
 const LABELS=["ORIGINAL","4:3","16:9","21:9","32:9"]
 var language:=0 if OS.get_locale_language()=="de" else 1
-var settings_path:="user://display.cfg"
+var settings_path:=DataPaths.user("display.cfg")
 var ratio:=0
 var hd:=false
 var mobile_full:=false
@@ -15,7 +16,8 @@ var last_size:=Vector2i.ZERO
 var last_pad:=false
 var stick_latched:=false
 func is_mobile():return OS.has_feature("mobile") or mobile_preview
-func rows():return 5 if is_mobile() else 4
+func launcher_mode():return OS.get_environment("RECOMPLAUNCHER")=="1"
+func rows():return (5 if is_mobile() else 4)+(1 if launcher_mode() else 0)
 func load_settings():
  var c=ConfigFile.new()
  if c.load(settings_path)==OK:
@@ -69,6 +71,8 @@ func change(g,row):
   hd=not hd;g.sprite_cache.clear();g.glyph_cache.clear()
  elif is_mobile() and row==2:input_mode=wrapi(input_mode+1,0,3)
  elif row==(3 if is_mobile() else 2):language=1-language
+ elif launcher_mode() and row==rows()-2:
+  g.get_tree().quit();return
  else:
   toggle(g);return
  apply(g);save()
@@ -134,6 +138,7 @@ func draw_ui(g):
   if is_mobile():
    entries.append("INPUT  "+["AUTO","TOUCH","GAMEPAD"][input_mode])
   entries.append("SPRACHE DEUTSCH" if language==0 else "LANGUAGE ENGLISH")
+  if launcher_mode():entries.append("QUIT")
   entries.append("ZURUECK")
   for i in entries.size():
    g.draw_rect(Rect2(12,76+i*29,200,25),Color("294361") if i==selected else Color("132339"))
@@ -174,3 +179,4 @@ func refresh(g):
  if not is_mobile():return
  var connected=g.pad.active_device>=0 and g.pad.active_device in Input.get_connected_joypads()
  if DisplayServer.window_get_size()!=last_size or connected!=last_pad:apply(g,false)
+

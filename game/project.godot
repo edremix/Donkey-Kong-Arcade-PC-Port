@@ -1,7 +1,7 @@
 config_version=5
 
 [application]
-config/version="1.0.2"
+config/version="1.0.3"
 config/name="Donkey Kong – Neuimplementierung"
 config/icon="res://assets/public-icon.svg"
 config/windows_native_icon="res://assets/public-icon.ico"
@@ -27,3 +27,4 @@ environment/defaults/default_clear_color=Color(0, 0, 0, 1)
 
 [audio]
 driver/enable_input=false
+

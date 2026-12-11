@@ -1,6 +1,7 @@
 extends Node2D
+const DataPaths = preload("res://data_paths.gd")
 const AssetFiles = preload("res://asset_files.gd")
-const RELEASE_VERSION = "1.0.2"
+const RELEASE_VERSION = "1.0.3"
 const Localization = preload("res://localization.gd")
 const PadRouter = preload("res://pad_input.gd")
 const Timeline = preload("res://timeline.gd")
@@ -112,7 +113,7 @@ func _ready() -> void:
 		rom_palettes.append(colors)
 	rng.seed = 1981
 	var save := ConfigFile.new()
-	if save.load("user://scores.cfg") == OK:
+	if save.load(DataPaths.user("scores.cfg")) == OK:
 		high_score = save.get_value("game", "high_score", 0)
 	for i in 4:
 		var voice := AudioStreamPlayer.new()
@@ -540,6 +541,7 @@ func spawn_fire(x: float, fi: int) -> void:
 	enemies.append({"kind":"fire","x":x,"y":surface(platforms[fi],x),"floor":fi,"dir":1 if rng.randf()>0.5 else -1,"timer":0.0,"decision":rng.randf_range(0.6,2.0),"climb":-1,"target_floor":fi,"scored":false})
 
 func _input(event: InputEvent) -> void:
+	if OS.get_environment("RECOMPLAUNCHER")=="1" and DisplayServer.get_name()!="headless" and not DisplayServer.window_is_focused() and (event is InputEventJoypadButton or event is InputEventJoypadMotion):return
 	if event is InputEventMouse or event is InputEventScreenTouch or event is InputEventScreenDrag:
 		event=make_input_local(event)
 	if display_options.input(self,event):return
@@ -1075,7 +1077,7 @@ func save_score() -> void:
 	if self_test: return
 	var cfg := ConfigFile.new()
 	cfg.set_value("game","high_score",high_score)
-	cfg.save("user://scores.cfg")
+	cfg.save(DataPaths.user("scores.cfg"))
 
 func texture_for(pixels: Array, size: int, colors: Array) -> ImageTexture:
 	var image := Image.create(size,size,false,Image.FORMAT_RGBA8)
@@ -1548,7 +1550,7 @@ func run_language_tests(failures: Array[String]) -> void:
 	if Localization.translate("75 M  AUFZUEGE",1)!="75 M  ELEVATORS":failures.append("stage translation")
 	var saved_options=display_options
 	var options=DisplayOptions.new()
-	options.settings_path="user://language-test.cfg"
+	options.settings_path=DataPaths.user("language-test.cfg")
 	options.language=1
 	options.save()
 	var restored=DisplayOptions.new()
@@ -1570,7 +1572,7 @@ func run_mobile_tests(failures: Array[String]) -> void:
 	display_options.input_mode=1
 	display_options.apply(self,false)
 	if get_tree().root.content_scale_size!=Vector2i(224,344):failures.append("portrait touch layout")
-	if display_options.rows()!=5:failures.append("portrait menu must have language and no orientation row")
+	if display_options.rows()!=(6 if display_options.launcher_mode() else 5):failures.append("portrait menu must have language and no orientation row")
 	display_options.input_mode=2
 	display_options.apply(self,false)
 	if show_touch or get_tree().root.content_scale_size!=Vector2i(224,272):failures.append("portrait gamepad layout")
@@ -1806,7 +1808,7 @@ func run_timeline_tests(failures: Array[String]) -> void:
 	if climbing!=saved_ladder or player!=Vector2(12,228):failures.append("ladder state not restored")
 	# Files are isolated from the user's three slots, including overwrite/restart.
 	var storage = Timeline.new()
-	storage.directory="user://timeline-tests"
+	storage.directory=DataPaths.user("timeline-tests")
 	for slot in range(1,4):
 		score=slot*111
 		if storage.save_slot(slot,capture_state())!=OK:failures.append("slot save failed "+str(slot))
@@ -1887,3 +1889,4 @@ func procedural_walk() -> AudioStreamWAV:
 	stream.mix_rate=22050
 	stream.data=pcm
 	return stream
+

@@ -1,4 +1,5 @@
 extends RefCounted
+const DataPaths = preload("res://data_paths.gd")
 ## Bounded immutable history and checksummed, replace-on-success save files.
 const CAPACITY = 601 # current snapshot plus 20 seconds at 30 snapshots/second
 const MAGIC = "DKSTATE1"
@@ -8,7 +9,7 @@ var capacity := CAPACITY
 var history: Array[PackedByteArray] = []
 var head := -1
 var count := 0
-var directory := "user://states"
+var directory := DataPaths.user("states")
 
 func _init(size: int = CAPACITY) -> void:
 	capacity=maxi(2,size)
@@ -79,3 +80,4 @@ func load_slot(slot: int) -> Dictionary:
 	var decoded = bytes_to_var(payload)
 	if not decoded is Dictionary or decoded.get("format",0) not in [1,2]:return {"ok":false,"reason":"FALSCHES FORMAT"}
 	return {"ok":true,"state":decoded}
+
