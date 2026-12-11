@@ -1,37 +1,18 @@
-# Installation guide — Without ROM
+# Installation guide — portable ROM-free edition (1.0.3)
 
 Donkey Kong Arcade PC-Port by edremix
 
-## Package
+1. Download DonkeyKong-v1.0.3-Windows-x64.zip from the GitHub release.
+2. Extract the entire archive into a folder you can write to. Keep runtime/ and tools/ beside DonkeyKong.exe. No administrator access is required.
+3. Start DonkeyKong.exe and select your own supported US dkong.zip. Keep the archive zipped. Required chips are checked by size and SHA-256; see ROM-REQUIREMENTS.md.
+4. Conversion runs locally without downloads. Start the same DonkeyKong.exe on subsequent runs.
 
-Run DonkeyKong-1.0.2-Setup-Without-ROM.exe. This installer is for Windows 10/11 x64. It installs for the current user and does not require administrator rights. Allow approximately 650 MB of free space during installation. No network connection is used.
+For RecompLauncher, add the extracted folder as a local build in Developer tools, run Easy Setup, select the same ROM archive and press Play. Read [RECOMPLAUNCHER.md](RECOMPLAUNCHER.md) for paths, troubleshooting and developer commands.
 
-## Installation steps
+Requirements: Windows 10/11 x64, OpenGL 3.3, .NET Framework 4.5 or later. Keep approximately 650 MB free for conversion and retained game data. Godot and Node.js licenses are included. No ROM or extracted runtime game assets are included.
 
-1. Close any running copy of the game.
-2. Start the installer.
-3. Choose the destination folder. The default is %LOCALAPPDATA%\Programs\edremix\Donkey Kong Arcade. Use an empty folder or an existing installation created by these installers.
-4. Click Select ROM and choose your dkong.zip archive. Keep it zipped. The archive must contain the supported US-set chips; filenames and SHA-256 checks must match. Other revisions, damaged archives or renamed unrelated files are rejected. See ROM-REQUIREMENTS.md for the exact required files.
-5. Leave Create a desktop shortcut selected if wanted, then click Install.
-6. Setup validates the ROM before installation, temporarily extracts only the required chip files, and generates graphics, layouts and music offline. It then integrates a copy of your archive at roms\dkong.zip. Temporary chips and the bundled conversion runtime are removed.
-7. Click Finish. Start the game using its Start menu entry or desktop shortcut.
+Standalone data goes to `%APPDATA%/Godot/app_userdata/Donkey Kong – Neuimplementierung`. RecompLauncher stores everything below its supplied data directory. Existing standalone saves are not automatically copied. The portable package does not register Start menu entries or an uninstaller. You may create your own shortcut to DonkeyKong.exe.
 
-## What is installed
+Updates replace program files; preserve the managed recompdata directory or your standalone user directory. To remove the game, delete the extracted program folder; delete your user data separately only if you also want to remove saves and imported game data.
 
-DonkeyKong.exe, the assets folder, roms\dkong.zip, English guides under docs, licenses, Uninstall.exe and an installation-file manifest. The installer does not bundle a ROM archive, chip data or pre-extracted gameplay graphics/layout/music tables. The public edition uses a neutral arcade icon and a synthesized walking sound. No original game artwork or historical recording is embedded.
-
-## Updates and save data
-
-Both editions share the same application folder and save-data location. Reinstall into an existing installer-created folder only while the game is closed. Portable releases should be installed into a separate folder. Scores, bindings and save slots remain in the existing Godot user-data directory and are not part of the ROM import.
-
-## Uninstall
-
-Close the game, then use Windows Installed apps or the Start menu Uninstall shortcut. Only manifest-listed application files and setup-created shortcuts are removed. User saves and settings are retained. Unlisted files added to the install folder are retained; an empty install folder is removed. A small temporary uninstaller helper may remain in the Windows temporary directory for normal system cleanup.
-
-## Problems
-
-If setup fails, read the error, correct the folder or ROM selection, and retry. An unsupported ROM is rejected before application files are committed. Do not use a drive root or a non-empty unrelated folder as the destination. Keep the installed assets directory beside the executable. Windows may display an unknown-publisher notice because this build is unsigned.
-
-## Command-line installation
-
-For an unattended install, use /silent /dir="C:\Path\Donkey Kong Arcade" /rom="C:\Path\dkong.zip". Add /nodesktop to skip the desktop shortcut or /log="C:\Path\setup.log" for a log. Exit code 0 means success; 1 means failure. The /testmode switch is reserved for build verification and skips Start menu/desktop/Installed apps registration.
+Older 1.0.2 releases use a per-user installer. Those setup executables cannot be installed by RecompLauncher; use the portable release instead.

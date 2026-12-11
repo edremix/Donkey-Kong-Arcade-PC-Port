@@ -4,7 +4,7 @@ Donkey Kong Arcade PC-Port by edremix
 
 ## First launch
 
-Start the game from the Start menu or the optional desktop shortcut. Press Enter or a gamepad Start/A/B button. The game supports German and English. Open BILD / VIEW with F7 or Select/Back, then change SPRACHE / LANGUAGE. The choice is saved immediately and is independent of save states. The initial language follows the operating system: German for German systems, English otherwise.
+Start DonkeyKong.exe from the extracted portable folder (or press Play in RecompLauncher after Easy Setup). Select your own supported dkong.zip on the first standalone launch. Press Enter or a gamepad Start/A/B button. The game supports German and English. Open BILD / VIEW with F7 or Select/Back, then change SPRACHE / LANGUAGE. The choice is saved immediately and is independent of save states. The initial language follows the operating system: German for German systems, English otherwise.
 
 ## Controls
 
@@ -49,4 +49,6 @@ The US stage order starts with barrels and rivets at L1, followed by barrels/ele
 User data remains under %APPDATA%\Godot\app_userdata\Donkey Kong – Neuimplementierung. Keep this existing folder name; it preserves compatibility. Uninstalling leaves these saves and settings in place.
 
 If the game will not launch, check OpenGL 3.3 support and the graphics driver. Keep DonkeyKong.exe together with its installed assets folder. Do not launch the asset-free installer executable as a portable game before installation. Close the game before reinstalling or uninstalling. For an unsupported ROM message, see the matching installation guide.
+
+
 

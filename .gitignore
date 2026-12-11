@@ -23,3 +23,6 @@ game/assets/boards.json
 game/assets/import-info.json
 game/assets/music/
 game/assets/sfx/
+
+node_modules/
+recompdata/

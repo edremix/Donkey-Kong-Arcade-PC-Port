@@ -1,6 +1,6 @@
 # Donkey Kong Arcade PC-Port by edremix
 
-ROM-free public edition, version 1.0.2. An independent Godot reimplementation, not an emulator.
+ROM-free public edition, version 1.0.3. An independent Godot reimplementation, not an emulator.
 
 <a href="https://www.buymeacoffee.com/edremix" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
@@ -8,7 +8,7 @@ ROM-free public edition, version 1.0.2. An independent Godot reimplementation, n
 
 ## Download and install
 
-Get the **Windows installer without ROM** from [Releases](https://github.com/edremix/Donkey-Kong-Arcade-PC-Port/releases/latest). Supply your own supported US dkong.zip during installation. The installer validates chip hashes and converts static graphics, palettes, layouts and music locally; it never executes ROM code. No network access is needed during setup.
+Download the **Windows x64 portable ZIP** from [Releases](https://github.com/edremix/Donkey-Kong-Arcade-PC-Port/releases). Extract it and start `DonkeyKong.exe`, then select your own supported US `dkong.zip`. No installer, administrator access or setup download is required. With RecompLauncher, Easy Setup asks for the same archive and imports it locally. See [RecompLauncher setup and build instructions](docs/RECOMPLAUNCHER.md).
 
 This repository and its release contain **no ROM archives, ROM chips, pre-extracted gameplay graphics/layout tables, pre-rendered game music, character icon artwork or historical sound recordings**. The public app icon is an original generic arcade-cabinet drawing. Walking audio is synthesized by the game. The existing Android build is not published because it already embeds ROM-derived assets.
 
@@ -45,11 +45,11 @@ Arrows/WASD move and climb; Space jumps; Enter starts; P pauses. F7 or gamepad S
 
 ## Requirements
 
-Windows 10/11 x64, OpenGL 3.3 and .NET Framework 4.5+ for setup. The ROM-free installer temporarily bundles Node.js for offline conversion, then removes it. See [installation](docs/INSTALLATION.md), [setup](docs/SETUP.md) and [supported ROM hashes](docs/ROM-REQUIREMENTS.md).
+Windows 10/11 x64, OpenGL 3.3 and .NET Framework 4.5+. The portable release includes Node.js and its license for offline conversion. See [installation](docs/INSTALLATION.md), [setup](docs/SETUP.md) and [supported ROM hashes](docs/ROM-REQUIREMENTS.md).
 
 ## Build
 
-Godot 4.5.1 with Windows export templates is required. Run scripts/Build-Game.ps1 with your Godot and Windows template paths; the output is build/DonkeyKong.exe. It intentionally cannot play until the user's ROM has been imported into an adjacent assets folder. To create the installer, run scripts/Build-Installer.ps1 with the game executable and a Node.js binary plus its complete matching license. No ROM is used to build the public artifacts.
+Godot 4.5.1 with Windows export templates is required. Run scripts/Build-Game.ps1 with your Godot and Windows template paths; the output is build/DonkeyKong.exe. It intentionally cannot play until the user's ROM has been imported into an adjacent assets folder. To create the portable release, run `scripts/Build-Portable.ps1 -NodeRuntime PATH_TO_NODE_EXE -NodeLicense PATH_TO_MATCHING_NODE_LICENSE`. Its ZIP always includes the manifest beside the stable entry point. The legacy installer script remains for reproducing older releases. No ROM is used to build the public artifacts.
 
 For local development only, extract the required chips from your own archive into a private directory and run node installer/import-rom.cjs PRIVATE_CHIP_DIR game. This generates ignored game/assets files. Never commit generated data or your ROM. The export preset excludes generated gameplay assets even after local testing.
 
@@ -57,4 +57,5 @@ Run node scripts/audit-no-rom.cjs before publishing. Generated files, ROMs, keys
 
 ## Scope and notices
 
-Enemy AI, exact arcade timing, cutscenes and some effects differ from the original. The project is not affiliated with or endorsed by Nintendo. The credit above identifies this reimplementation's author; it does not claim ownership of the original game. Original game data must be supplied separately. Godot and Node.js licenses accompany the installer. No license for original game assets is granted by this repository.
+Enemy AI, exact arcade timing, cutscenes and some effects differ from the original. The project is not affiliated with or endorsed by Nintendo. The credit above identifies this reimplementation's author; it does not claim ownership of the original game. Original game data must be supplied separately. Godot and Node.js licenses accompany the portable release. No license for original game assets is granted by this repository.
+
