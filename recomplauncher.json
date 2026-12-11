@@ -1,0 +1,206 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Donkey Kong Arcade PC-Port by edremix",
+  "repo": "edremix/Donkey-Kong-Arcade-PC-Port",
+  "inputs": [
+    {
+      "id": "game",
+      "role": "game",
+      "label": "Your supported US Donkey Kong ROM archive (dkong.zip)",
+      "help": "Bring your own copy. Setup checks the sizes and SHA-256 hashes of all required ROM chips.",
+      "formats": [
+        {
+          "type": "file",
+          "extensions": [
+            "zip"
+          ]
+        }
+      ]
+    }
+  ],
+  "start": {
+    "program": [
+      "DonkeyKong.exe"
+    ],
+    "args": [
+      "--data={data}"
+    ]
+  },
+  "prepare": {
+    "program": [
+      "DonkeyKong.exe"
+    ],
+    "args": [
+      "--prepare",
+      "--game={input:game}",
+      "--data={data}"
+    ],
+    "label": "Importing your ROM data",
+    "done": [
+      "{data}/game/prepare.done"
+    ],
+    "keeps_copy": true
+  },
+  "config": [
+    {
+      "id": "display",
+      "format": "ini",
+      "file": [
+        {
+          "path": "{data}/user/display.cfg"
+        }
+      ],
+      "new": {
+        "view/ratio": "0",
+        "view/hd": "false",
+        "view/language": "1",
+        "view/input": "0"
+      }
+    }
+  ],
+  "settings": [
+    {
+      "id": "ratio",
+      "label": "Aspect ratio",
+      "in": "display",
+      "choices": [
+        {
+          "label": "Original",
+          "set": {
+            "view/ratio": "0"
+          }
+        },
+        {
+          "label": "4:3",
+          "set": {
+            "view/ratio": "1"
+          }
+        },
+        {
+          "label": "16:9",
+          "set": {
+            "view/ratio": "2"
+          }
+        },
+        {
+          "label": "21:9",
+          "set": {
+            "view/ratio": "3"
+          }
+        },
+        {
+          "label": "32:9",
+          "set": {
+            "view/ratio": "4"
+          }
+        }
+      ]
+    },
+    {
+      "id": "graphics",
+      "label": "Graphics",
+      "in": "display",
+      "choices": [
+        {
+          "label": "Classic",
+          "set": {
+            "view/hd": "false"
+          }
+        },
+        {
+          "label": "HD",
+          "set": {
+            "view/hd": "true"
+          }
+        }
+      ]
+    },
+    {
+      "id": "language",
+      "label": "Language",
+      "in": "display",
+      "choices": [
+        {
+          "label": "Deutsch",
+          "set": {
+            "view/language": "0"
+          }
+        },
+        {
+          "label": "English",
+          "set": {
+            "view/language": "1"
+          }
+        }
+      ]
+    }
+  ],
+  "saves": [
+    "{data}/user/states",
+    "{data}/user/scores.cfg",
+    "{data}/user/controllers.cfg",
+    "{data}/user/display.cfg"
+  ],
+  "folders": {
+    "game": [
+      {
+        "path": "{data}/game"
+      }
+    ],
+    "saves": [
+      {
+        "path": "{data}/user/states"
+      }
+    ],
+    "settings": [
+      {
+        "path": "{data}/user"
+      }
+    ],
+    "logs": [
+      {
+        "path": "{data}/logs"
+      }
+    ],
+    "cache": [
+      {
+        "path": "{data}/cache"
+      }
+    ]
+  },
+  "actions": [
+    {
+      "id": "saves",
+      "label": "Open Saves Folder",
+      "open": "saves"
+    },
+    {
+      "id": "settings",
+      "label": "Open Settings Folder",
+      "open": "settings"
+    },
+    {
+      "id": "cache",
+      "label": "Clear Engine Cache",
+      "help": "Clears temporary engine files; keeps your ROM, imported assets and saves.",
+      "clear": "cache"
+    }
+  ],
+  "exit_codes": {
+    "12": "Game data is missing. Run Easy Setup with your supported dkong.zip.",
+    "13": "Unsupported or damaged ROM archive. Choose the supported US dkong.zip.",
+    "14": "Setup or startup failed. See the logs for details."
+  },
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": {
+        "opengl": "3.3"
+      }
+    }
+  },
+  "looks": {
+    "graphics": "opengl"
+  }
+}
