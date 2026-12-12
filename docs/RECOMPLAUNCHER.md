@@ -1,4 +1,4 @@
-# RecompLauncher support (1.0.3)
+# RecompLauncher support (1.1.0)
 
 Donkey Kong Arcade PC-Port by edremix
 
@@ -47,4 +47,6 @@ Only Windows x64 is shipped here. No Linux, macOS or Android program is advertis
 
 No archive-level dumps CRC/size values are claimed: those values were not verified against an authoritative database, and ZIP containers vary. Chip SHA-256 checking remains the project's existing validation. RecompLauncher itself may therefore not show its verified-copy badge. There is no RetroAchievements integration, no mod folder and no invented setting for either.
 
-A full RecompLauncher UI run, physical gamepad focus/quit behavior and other operating systems require manual testing. Potential follow-ups: native Linux/macOS packaging (large); SDL controller backend integration (medium/large; current Godot mapping remains); commented complete default settings (small); bounded multi-run log rotation (small); Recomp Achievements for achievements, Beaten/Mastered progress and leaderboards (medium/large).
+A full RecompLauncher UI run, physical gamepad focus/quit behavior and other operating systems require manual testing. Potential follow-ups: native Linux/macOS packaging (large); SDL controller backend integration (medium/large; current Godot mapping remains); commented complete default settings (small); bounded multi-run log rotation (small).
+
+Version 1.1.0 adds the official SDK and an original draft achievement set; see ACHIEVEMENTS.md. Public account functionality is pending catalog assignment and team approval.

@@ -52,3 +52,7 @@ If the game will not launch, check OpenGL 3.3 support and the graphics driver. K
 
 
 
+
+## Recomp Achievements (1.1.0)
+
+The draft set contains 16 original achievements and an end-of-credit highscore board. It needs catalog assignment and approval before public account unlocks work. Rewind and loaded states remain available and mark the launcher session Casual; start a fresh launcher session for Ranked eligibility. Creating or loading a save state marks the session Casual. See ACHIEVEMENTS.md for full details.

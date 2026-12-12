@@ -1,0 +1,11 @@
+LIBRARY RecompAchievements
+EXPORTS
+ rl_ach_set_info
+ rl_ach_init
+ rl_ach_frame
+ rl_ach_event
+ rl_ach_save_loaded
+ rl_ach_casual
+ rl_ach_lboard
+ rl_ach_presence
+ rl_ach_shutdown

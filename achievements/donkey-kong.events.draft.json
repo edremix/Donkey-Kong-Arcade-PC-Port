@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "source": "events",
+  "versions": ">=1.1.0 <1.2.0",
+  "achievements": [
+    {
+      "id": 1,
+      "title": "Steel Underfoot",
+      "description": "Clear a girder stage during live play.",
+      "points": 5,
+      "type": "progression",
+      "event": "clear_girders"
+    },
+    {
+      "id": 2,
+      "title": "Factory Exit",
+      "description": "Clear a conveyor stage during live play.",
+      "points": 10,
+      "type": "progression",
+      "event": "clear_conveyors"
+    },
+    {
+      "id": 3,
+      "title": "Upward Bound",
+      "description": "Clear an elevator stage during live play.",
+      "points": 10,
+      "type": "progression",
+      "event": "clear_elevators"
+    },
+    {
+      "id": 4,
+      "title": "Loose Connections",
+      "description": "Clear a rivet stage during live play.",
+      "points": 10,
+      "type": "progression",
+      "event": "clear_rivets"
+    },
+    {
+      "id": 5,
+      "title": "The Whole Construction Site",
+      "description": "Clear all four stage types on one credit.",
+      "points": 25,
+      "type": "win",
+      "event": "all_four_one_credit"
+    },
+    {
+      "id": 6,
+      "title": "A Clean Shift",
+      "description": "Clear any stage without dying anywhere in that stage.",
+      "points": 5,
+      "event": "clean_stage"
+    },
+    {
+      "id": 7,
+      "title": "Leave Nothing Behind",
+      "description": "Collect every non-hammer item in a stage and clear it without dying.",
+      "points": 10,
+      "event": "collect_and_escape"
+    },
+    {
+      "id": 8,
+      "title": "Quick Work",
+      "description": "Clear a stage without dying in at most 45 seconds of active play.",
+      "points": 10,
+      "event": "forty_five_second_clear"
+    },
+    {
+      "id": 9,
+      "title": "Time in the Bank",
+      "description": "Clear a stage with at least 5,000 bonus points remaining.",
+      "points": 10,
+      "event": "bonus_bank"
+    },
+    {
+      "id": 10,
+      "title": "Returning Hero",
+      "description": "Clear the rivet stage in level 3 or later.",
+      "points": 25,
+      "event": "third_rescue"
+    },
+    {
+      "id": 11,
+      "title": "Veteran of the Girders",
+      "description": "Clear the rivet stage in level 5 or later.",
+      "points": 50,
+      "event": "fifth_rescue"
+    },
+    {
+      "id": 12,
+      "title": "Five Digits",
+      "description": "Reach 10,000 points on one credit.",
+      "points": 5,
+      "event": "score_10000"
+    },
+    {
+      "id": 13,
+      "title": "Solid Shift",
+      "description": "Reach 40,000 points on one credit.",
+      "points": 10,
+      "event": "score_40000"
+    },
+    {
+      "id": 14,
+      "title": "Six Digits",
+      "description": "Reach 100,000 points on one credit.",
+      "points": 25,
+      "event": "score_100000"
+    },
+    {
+      "id": 15,
+      "title": "One Hammer, Four Hazards",
+      "description": "Destroy four enemies during one hammer pickup.",
+      "points": 10,
+      "event": "hammer_four_in_one"
+    },
+    {
+      "id": 16,
+      "title": "Crowded Airspace",
+      "description": "Jump over at least three enemies in the same jump.",
+      "points": 10,
+      "event": "three_in_one_arc"
+    }
+  ],
+  "leaderboards": [
+    {
+      "id": 1,
+      "title": "One Credit High Score",
+      "description": "Final score at game over. Rewind, restored states and debug sessions are Casual.",
+      "format": "score",
+      "lower_is_better": false
+    }
+  ]
+}

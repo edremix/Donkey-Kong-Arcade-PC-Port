@@ -1,0 +1,15 @@
+const fs = require('fs'), path = require('path'), cp = require('child_process'), assert = require('assert/strict');
+const install = path.resolve(process.argv[2]), data = path.resolve(process.argv[3]);
+const listPath = path.join(install, 'achievements/donkey-kong.events.draft.json');
+const env = { ...process.env, RECOMPLAUNCHER: '1', RECOMPLAUNCHER_DATA: data, RL_ACH_TEST: listPath };
+delete env.RL_SESSION;
+const result = cp.spawnSync(path.join(install, 'DonkeyKong.exe'), ['--headless', '--', '--self-test'], { env, encoding: 'utf8', timeout: 120000 });
+assert.equal(result.status, 0, result.error?.message || result.stdout + result.stderr);
+assert.match(result.stdout, /SELF_TEST_OK/);
+const log = fs.readFileSync(path.join(data, 'logs/recomp-achievements-test.log'), 'utf8');
+assert.ok(!log.includes('PROBLEM'), log);
+for (const achievement of JSON.parse(fs.readFileSync(listPath)).achievements) assert.ok(log.includes('"' + achievement.event + '"'), achievement.event);
+assert.ok(log.indexOf('Casual (debug)') >= 0 && log.indexOf('Casual (debug)') < log.indexOf('Unlocked #'), 'Debug events must follow Casual');
+assert.match(log, /Save loaded/);
+assert.match(log, /Leaderboard #1: 12345/);
+console.log('SDK TEST MODE PASSED: all 16 events, Casual ordering, save loading, leaderboard and game self-tests');

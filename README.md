@@ -2,7 +2,7 @@
 
 <a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
-ROM-free public edition, version 1.0.3. An independent Godot reimplementation, not an emulator.
+ROM-free public edition, version 1.1.0. An independent Godot reimplementation, not an emulator.
 
 <a href="https://www.buymeacoffee.com/edremix" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me a Coffee" style="height: 60px !important;width: 217px !important;" ></a>
 
@@ -13,6 +13,10 @@ ROM-free public edition, version 1.0.3. An independent Godot reimplementation, n
 Download the **Windows x64 portable ZIP** from [Releases](https://github.com/edremix/Donkey-Kong-Arcade-PC-Port/releases). Extract it and start `DonkeyKong.exe`, then select your own supported US `dkong.zip`. No installer, administrator access or setup download is required. With RecompLauncher, Easy Setup asks for the same archive and imports it locally. See [RecompLauncher setup and build instructions](docs/RECOMPLAUNCHER.md).
 
 This repository and its release contain **no ROM archives, ROM chips, pre-extracted gameplay graphics/layout tables, pre-rendered game music, character icon artwork or historical sound recordings**. The public app icon is an original generic arcade-cabinet drawing. Walking audio is synthesized by the game. The existing Android build is not published because it already embeds ROM-derived assets.
+
+## Recomp Achievements
+
+Version 1.1.0 integrates the official SDK with 16 original event-based achievements, a one-credit highscore board and now-playing status. The set is a draft pending catalog assignment and team approval; installing the build alone does not publish achievements to player accounts. Rewind, loaded states and debug/demo runs are Casual. A new credit does not restore Ranked eligibility: exit and start a fresh launcher session. See [achievement integration and the complete set](docs/ACHIEVEMENTS.md).
 
 ## Features
 
@@ -51,7 +55,7 @@ Windows 10/11 x64, OpenGL 3.3 and .NET Framework 4.5+. The portable release incl
 
 ## Build
 
-Godot 4.5.1 with Windows export templates is required. Run scripts/Build-Game.ps1 with your Godot and Windows template paths; the output is build/DonkeyKong.exe. It intentionally cannot play until the user's ROM has been imported into an adjacent assets folder. To create the portable release, run `scripts/Build-Portable.ps1 -NodeRuntime PATH_TO_NODE_EXE -NodeLicense PATH_TO_MATCHING_NODE_LICENSE`. Its ZIP always includes the manifest beside the stable entry point. The legacy installer script remains for reproducing older releases. No ROM is used to build the public artifacts.
+Clone this repository with `git clone --recurse-submodules`, or run `git submodule update --init --recursive` in an existing checkout. The Recomp Achievements SDK is pinned as a submodule; GitHub source ZIPs do not include submodule contents. Godot 4.5.1 with Windows export templates is required. Run scripts/Build-Game.ps1 with your Godot and Windows template paths; the output is build/DonkeyKong.exe. It intentionally cannot play until the user's ROM has been imported into an adjacent assets folder. To create the portable release, run `scripts/Build-Portable.ps1 -NodeRuntime PATH_TO_NODE_EXE -NodeLicense PATH_TO_MATCHING_NODE_LICENSE`. Its ZIP always includes the manifest beside the stable entry point. The legacy installer script remains for reproducing older releases. No ROM is used to build the public artifacts.
 
 For local development only, extract the required chips from your own archive into a private directory and run node installer/import-rom.cjs PRIVATE_CHIP_DIR game. This generates ignored game/assets files. Never commit generated data or your ROM. The export preset excludes generated gameplay assets even after local testing.
 

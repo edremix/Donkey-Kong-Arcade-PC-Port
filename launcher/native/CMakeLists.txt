@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.16)
+cmake_policy(SET CMP0091 NEW)
+project(DonkeyKongAchievements C)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+set(RL_ACH_RETROACHIEVEMENTS OFF CACHE BOOL "" FORCE)
+add_subdirectory(../../vendor/recomp-achievements/sdk sdk)
+add_library(RecompAchievements SHARED bridge.c exports.def)
+target_link_libraries(RecompAchievements PRIVATE rl_achievements)

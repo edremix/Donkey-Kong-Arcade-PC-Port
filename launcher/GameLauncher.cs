@@ -1,4 +1,8 @@
 using System;using System.IO;using System.Linq;using System.Text;using System.Collections.Generic;using System.Diagnostics;using System.Reflection;using System.Security.Cryptography;using System.Web.Script.Serialization;using System.Windows.Forms;
+[assembly:AssemblyTitle("Donkey Kong Arcade PC-Port by edremix")]
+[assembly:AssemblyProduct("Donkey Kong Arcade PC-Port")]
+[assembly:AssemblyVersion("1.1.0.0")]
+[assembly:AssemblyFileVersion("1.1.0.0")]
 
 // One stable entry point. The shipped engine/runtime is never built or copied at startup.
 public static class GameLauncher {
@@ -102,6 +106,23 @@ public static class GameLauncher {
   }
   if(Environment.GetEnvironmentVariable("RECOMPLAUNCHER_MODE")=="bigpicture"&&!args.Contains("--headless"))args.Insert(0,"--fullscreen");
   var info=Child(Path.Combine(Install,"runtime","DonkeyKongRuntime.exe"),args);info.EnvironmentVariables["DKONG_ASSETS_DIR"]=assets;info.RedirectStandardOutput=true;info.RedirectStandardError=true;
-  using(var p=Process.Start(info)){p.OutputDataReceived+=(s,e)=>{if(e.Data!=null)Console.WriteLine(e.Data);};p.ErrorDataReceived+=(s,e)=>{if(e.Data!=null)Console.Error.WriteLine(e.Data);};p.BeginOutputReadLine();p.BeginErrorReadLine();p.WaitForExit();return p.ExitCode;}
+  using(var bridge=new AchievementBridge(DataRoot)){
+   info.StandardOutputEncoding=Encoding.UTF8;info.StandardErrorEncoding=Encoding.UTF8;
+   info.EnvironmentVariables["DKONG_ACH_BRIDGE"]=bridge.Enabled?"1":"0";
+   using(var p=Process.Start(info)){
+    var output=p.StandardOutput.ReadLineAsync();var error=p.StandardError.ReadLineAsync();
+    bool outputDone=false,errorDone=false;var clock=Stopwatch.StartNew();long nextFrame=0;
+    // Drain both streams through EOF on the SDK thread, even after the engine exits.
+    // Async DataReceived callbacks can still be queued when the process signals termination.
+    while(!outputDone||!errorDone||!p.HasExited){
+     bool read=false;
+     if(!outputDone&&output.IsCompleted){string line=output.GetAwaiter().GetResult();if(line==null)outputDone=true;else{if(!bridge.Read(line))Console.WriteLine(line);output=p.StandardOutput.ReadLineAsync();}read=true;}
+     if(!errorDone&&error.IsCompleted){string line=error.GetAwaiter().GetResult();if(line==null)errorDone=true;else{Console.Error.WriteLine(line);error=p.StandardError.ReadLineAsync();}read=true;}
+     if(clock.ElapsedMilliseconds>=nextFrame){bridge.Frame();nextFrame=clock.ElapsedMilliseconds+16;}
+     if(!read){var pending=new List<System.Threading.Tasks.Task>();if(!outputDone)pending.Add(output);if(!errorDone)pending.Add(error);if(pending.Count>0)System.Threading.Tasks.Task.WaitAny(pending.ToArray(),16);else p.WaitForExit(16);}
+    }
+    p.WaitForExit();bridge.Frame();return p.ExitCode;
+   }
+  }
  }
 }

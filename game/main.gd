@@ -1,7 +1,10 @@
 extends Node2D
+const Achievements=preload("res://achievements.gd")
+var achievements=Achievements.new()
+var achievement_presence_clock:=0.0
 const DataPaths = preload("res://data_paths.gd")
 const AssetFiles = preload("res://asset_files.gd")
-const RELEASE_VERSION = "1.0.3"
+const RELEASE_VERSION = "1.1.0"
 const Localization = preload("res://localization.gd")
 const PadRouter = preload("res://pad_input.gd")
 const Timeline = preload("res://timeline.gd")
@@ -92,6 +95,10 @@ var stage_state := {}
 var display_options = DisplayOptions.new()
 
 func _ready() -> void:
+	achievements.emit=func(message):
+		if OS.get_environment("DKONG_ACH_BRIDGE")=="1":print("DKACH:"+JSON.stringify(message))
+	for argument in OS.get_cmdline_user_args():
+		if argument in ["--self-test","--demo"] or argument.begins_with("--stage="):achievements.assisted("debug")
 	DisplayServer.window_set_title("Donkey Kong "+RELEASE_VERSION)
 	texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
 	display_options.load_settings()
@@ -311,6 +318,8 @@ func valid_state(state: Dictionary) -> bool:
 func restore_state(state: Dictionary) -> bool:
 	state=compatible_state(state)
 	if not valid_state(state):return false
+	achievements.assisted("state_restore")
+	achievements.restored()
 	for field in Timeline.FIELDS:
 		var value = state.fields[field]
 		set(field,value.duplicate(true) if value is Array or value is Dictionary else value)
@@ -330,7 +339,9 @@ func reset_history() -> void:
 func advance_frame(dt: float, c: Vector3, rewind_held: bool) -> void:
 	if state_menu or pad.calibrating or display_options.opened:return
 	if rewind_held and timeline.count>0:
-		if not is_rewinding:toast_time=0
+		if not is_rewinding:
+			toast_time=0
+			achievements.assisted("rewind")
 		is_rewinding=true
 		var previous: Dictionary = timeline.previous()
 		if not previous.is_empty():restore_state(previous)
@@ -376,6 +387,7 @@ func save_current_slot() -> bool:
 	if error!=OK:
 		notify("SPEICHERN FEHLGESCHLAGEN")
 		return false
+	achievements.assisted("save_state")
 	refresh_slots()
 	notify("SLOT "+str(selected_slot)+" GESPEICHERT")
 	return true
@@ -388,6 +400,7 @@ func load_current_slot() -> bool:
 	if not restore_state(result.state):
 		notify("ALTES LEVELFORMAT" if result.state.get("format",0)==1 else "SPIELSTAND DEFEKT")
 		return false
+	achievements.loaded()
 	state_menu=false
 	paused=true
 	touch_points.clear()
@@ -415,6 +428,7 @@ func _on_pad_connection(device: int, connected: bool) -> void:
 	if was_active and not connected and mode=="play":paused=true
 
 func start_game() -> void:
+	achievements.new_credit()
 	stage = 0
 	level = 1
 	round_index = 0
@@ -491,6 +505,8 @@ func setup_stage() -> void:
 	var start_x := 24.0 if stage==0 else 16.0
 	player = Vector2(start_x,surface(platforms[floor_index],start_x))
 	facing = 1
+
+	achievements.begin_stage(level,stage,items)
 
 func setup_arcade_board() -> Dictionary:
 	var data: Dictionary = layouts.build(stage)
@@ -673,6 +689,10 @@ func controls() -> Vector3:
 	return c
 
 func _process(delta: float) -> void:
+	achievement_presence_clock+=delta
+	if achievement_presence_clock>=5.0:
+		achievement_presence_clock=0.0
+		if mode not in ["title","over"]:achievements.presence(level,stage,score)
 	display_options.refresh(self)
 	toast_time=maxf(0,toast_time-delta)
 	accumulator += minf(delta, 0.1)
@@ -706,6 +726,7 @@ func tick(dt: float, c: Vector3) -> void:
 		transition -= dt
 		if transition <= 0:
 			if lives <= 0:
+				achievements.game_over(score)
 				mode = "over"
 				save_score()
 			else:
@@ -721,6 +742,7 @@ func tick(dt: float, c: Vector3) -> void:
 			mode = "intermission"
 			transition = music_tracks.intermission.get_length()+0.1
 		return
+	achievements.frame(true)
 	stage_clock += dt
 	update_lifts()
 	if stage==2 and mode!="play":return
@@ -975,6 +997,7 @@ func update_enemies(dt: float) -> void:
 		if e.x < -20: continue
 		var separation := Vector2(e.x,e.y-7)-Vector2(player.x,player.y-8)
 		if hammer>0 and absf(e.x-(player.x+facing*13))<17 and absf(e.y-player.y)<20:
+			achievements.hammer_hit()
 			points(300,Vector2(e.x,e.y-12))
 			e.x = -100
 			sfx("hammer")
@@ -983,6 +1006,7 @@ func update_enemies(dt: float) -> void:
 		elif not grounded and climbing<0 and absf(separation.x)<12 and player.y<e.y-12 and player.y>e.y-40 and e.get("scored_jump",-1)!=jump_token:
 			e.scored_jump = jump_token
 			jump_enemy_count += 1
+			achievements.jumped(jump_enemy_count)
 			if jump_enemy_count<=4:points([100,200,200,300][jump_enemy_count-1],player-Vector2(0,16))
 	enemies = enemies.filter(func(e): return e.x>=-20)
 
@@ -1038,6 +1062,7 @@ func update_items() -> void:
 	for item in items:
 		var contact: bool = absf(player.x-item.x)<9 and floor_index==item.floor and absf(player.y-surface(platforms[item.floor],item.x))<15 if stage==0 else absf(player.x-item.x)<10 and absf(player.y-8-item.y)<14
 		if contact:
+			achievements.pickup(item.kind)
 			if item.kind == "hammer":
 				hammer = 8.0
 				sfx("hammer")
@@ -1048,6 +1073,7 @@ func update_items() -> void:
 func points(amount: int, where: Vector2, play_sound := true) -> void:
 	var old := score
 	score += amount
+	achievements.scored(score)
 	high_score = maxi(high_score,score)
 	if old<7000 and score>=7000: lives+=1
 	popups.append({"x":where.x,"y":where.y-12,"text":str(amount),"life":1.0})
@@ -1055,6 +1081,7 @@ func points(amount: int, where: Vector2, play_sound := true) -> void:
 
 func die() -> void:
 	if mode != "play": return
+	achievements.died()
 	lives -= 1
 	mode = "dead"
 	transition = 2.2
@@ -1065,6 +1092,7 @@ func die() -> void:
 
 func clear_stage() -> void:
 	if mode != "play": return
+	achievements.finish(stage,level,score,bonus)
 	walk_voice.stop()
 	points(bonus,Vector2(112,110),false)
 	mode = "clear"
@@ -1536,6 +1564,7 @@ func run_tests() -> void:
 	die()
 	tick(3,Vector3.ZERO)
 	if mode!="over":failures.append("game-over transition failed")
+	preload("res://achievement_tests.gd").run(self,failures)
 	if failures.is_empty():print("SELF_TEST_OK: snapshots, RNG replay, rewind branching/death/levels, three persistent slots, corrupt-state rejection, ladders, footsteps, controllers, music, gameplay")
 	else:
 		for error in failures:push_error(error)
