@@ -14,7 +14,7 @@ Copy-Item -Path (Join-Path $repo 'docs/*') -Destination (Join-Path $payload 'doc
 Copy-Item -LiteralPath (Join-Path $repo 'README.md') -Destination $payload
 Copy-Item -Path (Join-Path $GodotLicenses '*.txt') -Destination (Join-Path $payload 'licenses')
 $common=@('/nologo','/target:winexe','/r:System.Windows.Forms.dll','/r:System.Drawing.dll','/r:System.Web.Extensions.dll','/r:System.IO.Compression.dll','/r:System.IO.Compression.FileSystem.dll',('/win32manifest:'+(Join-Path $repo 'installer/setup.manifest')))
-& $compiler @common /main:RemoveGame ('/out:'+(Join-Path $payload 'Uninstall.exe')) (Join-Path $repo 'installer/Setup.cs') (Join-Path $repo 'installer/Uninstall.cs')
+& $compiler @common /main:RemoveGame ('/out:'+(Join-Path $payload 'Uninstall.exe')) (Join-Path $repo 'installer/Setup.cs') (Join-Path $repo 'installer/RomArchive.cs') (Join-Path $repo 'installer/Uninstall.cs')
 if($LASTEXITCODE -ne 0){throw 'Uninstaller compilation failed'}
 $zip=Join-Path $build ('payload-'+[Guid]::NewGuid().ToString('N')+'.zip')
 [IO.Compression.ZipFile]::CreateFromDirectory($payload,$zip,[IO.Compression.CompressionLevel]::Optimal,$false)
@@ -22,3 +22,4 @@ $release=Join-Path $repo 'release'
 New-Item -ItemType Directory -Force -Path $release | Out-Null
 & $compiler @common /main:Setup ('/out:'+(Join-Path $release 'DonkeyKong-1.0.2-Setup-Without-ROM.exe')) ('/win32icon:'+(Join-Path $repo 'game/assets/public-icon.ico')) ('/resource:'+$zip+',payload.zip') ('/resource:'+(Join-Path $repo 'installer/rom-manifest.json')+',rom-manifest.json') (Join-Path $repo 'installer/Setup.cs')
 if($LASTEXITCODE -ne 0){throw 'Installer compilation failed'}
+

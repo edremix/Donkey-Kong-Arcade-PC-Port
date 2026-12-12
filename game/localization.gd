@@ -12,7 +12,7 @@ const EN = {
  "LINKS":"LEFT", "RECHTS":"RIGHT", "OBEN":"UP", "UNTEN":"DOWN", "SPRINGEN":"JUMP", "START UND PAUSE":"START AND PAUSE"
 }
 static func translate(value: String, language: int) -> String:
- if language==0:return value
+ if language==0:return "BEENDEN" if value=="QUIT" else value
  if EN.has(value):return EN[value]
  if value.begins_with("OPTIK   "):return "STYLE   "+value.substr(8)
  if value.begins_with("FORMAT  "):return "FORMAT  "+value.substr(8).replace("VOLLBILD","FULLSCREEN")
@@ -20,3 +20,4 @@ static func translate(value: String, language: int) -> String:
  if value.begins_with("SLOT "):
   return value.replace(" GESPEICHERT"," SAVED").replace(" GELADEN"," LOADED")
  return value.replace("FAESSER","BARRELS").replace("FOERDERBAND","CONVEYORS").replace("AUFZUEGE","ELEVATORS").replace("NIETEN","RIVETS")
+

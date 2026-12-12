@@ -1,0 +1,1 @@
+{"private":true,"scripts":{"validate:launcher":"node scripts/validate-launcher.cjs"},"devDependencies":{"ajv":"8.17.1"}}

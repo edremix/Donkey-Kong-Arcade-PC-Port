@@ -1,4 +1,5 @@
 extends RefCounted
+const DataPaths = preload("res://data_paths.gd")
 ## Device-independent controller state, including reconnects and per-GUID bindings.
 const STEPS = ["left","right","up","down","jump","start"]
 const LABELS = ["LINKS","RECHTS","OBEN","UNTEN","SPRINGEN","START UND PAUSE"]
@@ -15,7 +16,7 @@ var allow_poll := true
 
 func load_profiles() -> void:
 	var cfg := ConfigFile.new()
-	if cfg.load("user://controllers.cfg")==OK:
+	if cfg.load(DataPaths.user("controllers.cfg"))==OK:
 		var saved = cfg.get_value("controllers","profiles",{})
 		if saved is Dictionary: profiles=saved
 
@@ -62,6 +63,11 @@ func connected(device: int, present: bool) -> void:
 		if active_device==device:active_device=-1
 
 func poll() -> void:
+	if OS.get_environment("RECOMPLAUNCHER")=="1" and DisplayServer.get_name()!="headless" and not DisplayServer.window_is_focused():
+		for state in states.values():
+			state.buttons.clear()
+			state.axes.clear()
+		return
 	if not allow_poll:return
 	for device in Input.get_connected_joypads():
 		ensure_device(device)
@@ -115,6 +121,7 @@ func feed(event: InputEvent) -> Dictionary:
 				if allow_save:
 					var cfg := ConfigFile.new()
 					cfg.set_value("controllers","profiles",profiles)
-					cfg.save("user://controllers.cfg")
+					cfg.save(DataPaths.user("controllers.cfg"))
 		return {}
 	return {"start":not old_start and strength_for(device,"start")>0.5,"jump":not old_jump and strength_for(device,"jump")>0.5,"up":not old_up and strength_for(device,"up")>0.5,"down":not old_down and strength_for(device,"down")>0.5}
+

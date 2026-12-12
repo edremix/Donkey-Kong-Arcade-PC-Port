@@ -89,11 +89,7 @@ class Setup {
  public static string Inside(string root,string relative){string full=Path.GetFullPath(Path.Combine(root,relative.Replace('/',Path.DirectorySeparatorChar)));string prefix=Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar)+Path.DirectorySeparatorChar;if(!full.StartsWith(prefix,StringComparison.OrdinalIgnoreCase))throw new Exception("Invalid archive path.");return full;}
  public static string Quote(string s){return "\""+s.Replace("\"","")+"\"";}
  static void Run(string exe,string args,string cwd){var p=new Process();p.StartInfo=new ProcessStartInfo(exe,args){WorkingDirectory=cwd,UseShellExecute=false,CreateNoWindow=true,RedirectStandardOutput=true,RedirectStandardError=true};p.Start();var stdout=p.StandardOutput.ReadToEndAsync();var stderr=p.StandardError.ReadToEndAsync();if(!p.WaitForExit(120000)){p.Kill();throw new Exception("ROM conversion timed out.");}Task.WaitAll(stdout,stderr);if(p.ExitCode!=0)throw new Exception("ROM conversion failed: "+stderr.Result);}
- public static void ValidateRom(string rom,string output){
-  Dictionary<string,Chip> manifest;using(var s=Assembly.GetExecutingAssembly().GetManifestResourceStream("rom-manifest.json"))using(var r=new StreamReader(s))manifest=new JavaScriptSerializer().Deserialize<Dictionary<string,Chip>>(r.ReadToEnd());
-  using(var zip=ZipFile.OpenRead(rom))foreach(var pair in manifest){var matches=zip.Entries.Where(e=>String.Equals(e.Name,pair.Key,StringComparison.OrdinalIgnoreCase)).ToArray();if(matches.Length!=1||matches[0].Length!=pair.Value.length)throw new Exception("Unsupported ROM set: missing or invalid "+pair.Key+". This installer requires the supported US dkong set.");byte[] data;using(var s=matches[0].Open())using(var mem=new MemoryStream()){s.CopyTo(mem);data=mem.ToArray();}string hash;using(var sha=SHA256.Create())hash=BitConverter.ToString(sha.ComputeHash(data)).Replace("-","").ToLowerInvariant();if(hash!=pair.Value.sha256)throw new Exception("Unsupported or damaged ROM chip: "+pair.Key);if(output!=null)File.WriteAllBytes(Path.Combine(output,pair.Key),data);}
- }
- public class Chip {public int length {get;set;} public string sha256 {get;set;}}
+ public static void ValidateRom(string rom,string output){RomArchive.Validate(rom,output);}
  static void Shortcut(string path,string target,string cwd){Type t=Type.GetTypeFromProgID("WScript.Shell");object shell=Activator.CreateInstance(t);object link=t.InvokeMember("CreateShortcut",BindingFlags.InvokeMethod,null,shell,new object[]{path});Type l=link.GetType();l.InvokeMember("TargetPath",BindingFlags.SetProperty,null,link,new object[]{target});l.InvokeMember("WorkingDirectory",BindingFlags.SetProperty,null,link,new object[]{cwd});l.InvokeMember("Save",BindingFlags.InvokeMethod,null,link,null);System.Runtime.InteropServices.Marshal.FinalReleaseComObject(link);System.Runtime.InteropServices.Marshal.FinalReleaseComObject(shell);}
  class Wizard:Form {
   TextBox folder=new TextBox(),rom=new TextBox();Button install=new Button();Label status=new Label();CheckBox desktop=new CheckBox();bool busy=false,finished=false;
@@ -107,3 +103,4 @@ class Setup {
   }
  }
 }
+
