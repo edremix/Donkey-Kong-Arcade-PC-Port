@@ -12,7 +12,11 @@ ROM-free public edition, version 1.1.0. An independent Godot reimplementation, n
 
 Download the **Windows x64 portable ZIP** from [Releases](https://github.com/edremix/Donkey-Kong-Arcade-PC-Port/releases). Extract it and start `DonkeyKong.exe`, then select your own supported US `dkong.zip`. No installer, administrator access or setup download is required. With RecompLauncher, Easy Setup asks for the same archive and imports it locally. See [RecompLauncher setup and build instructions](docs/RECOMPLAUNCHER.md).
 
-This repository and its release contain **no ROM archives, ROM chips, pre-extracted gameplay graphics/layout tables, pre-rendered game music, character icon artwork or historical sound recordings**. The public app icon is an original generic arcade-cabinet drawing. Walking audio is synthesized by the game. The existing Android build is not published because it already embeds ROM-derived assets.
+This repository and its release contain **no ROM archives, ROM chips, pre-extracted gameplay graphics/layout tables, pre-rendered game music, character icon artwork or historical sound recordings**. The public app icon is an original generic arcade-cabinet drawing. Walking audio is synthesized by the game. The public Android APK imports the player's copy locally after installation. Previous private Android builds with embedded game assets remain unpublished.
+
+## Android 1.1.0
+
+Download the ROM-free **android-universal.apk** from the [Android release](https://github.com/edremix/Donkey-Kong-Arcade-PC-Port/releases/tag/v1.1.0-android). Android 10+, ARM64 or x86_64. Choose your supported US dkong.zip in the system picker on first launch; all conversion happens on the device. Portrait, Bluetooth gamepads, touch controls, rewind and save states are retained. The app includes the same draft Recomp Achievements events; online activation still requires set approval. [Installation](docs/ANDROID-INSTALLATION.md) · [Setup and build](docs/ANDROID-SETUP.md). Device installation/picker/Bluetooth tests were not performed because no Android device was attached.
 
 ## Recomp Achievements
 

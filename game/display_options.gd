@@ -16,7 +16,7 @@ var last_size:=Vector2i.ZERO
 var last_pad:=false
 var stick_latched:=false
 func is_mobile():return OS.has_feature("mobile") or mobile_preview
-func launcher_mode():return OS.get_environment("RECOMPLAUNCHER")=="1"
+func launcher_mode():return OS.get_environment("RECOMPLAUNCHER")=="1" or Engine.get_meta("recomplauncher",false)
 func rows():return (5 if is_mobile() else 4)+(1 if launcher_mode() else 0)
 func load_settings():
  var c=ConfigFile.new()

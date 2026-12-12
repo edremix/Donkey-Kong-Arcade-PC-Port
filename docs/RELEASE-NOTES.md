@@ -1,3 +1,12 @@
+## Android 1.1.0 (v1.1.0-android)
+
+- First public ROM-free APK, release-signed for ARM64 and x86_64, Android 10+.
+- System document picker and on-device SHA-256-validated static ROM conversion; no bundled game data.
+- Same 16 original achievement events, leaderboard and now-playing status over the Android local launcher channel. Set approval remains pending.
+- Fixed portrait; existing Bluetooth/gamepad/touch controls, rewind, save states and Casual rules retained.
+- New public package org.edremix.dkong.arcade installs alongside the older private app.
+- No physical Android device was available for installation/picker/Bluetooth testing.
+
 # Public ROM-free edition 1.1.0
 
 Donkey Kong Arcade PC-Port by edremix

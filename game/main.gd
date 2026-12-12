@@ -96,7 +96,10 @@ var display_options = DisplayOptions.new()
 
 func _ready() -> void:
 	achievements.emit=func(message):
-		if OS.get_environment("DKONG_ACH_BRIDGE")=="1":print("DKACH:"+JSON.stringify(message))
+		if OS.has_feature("rom_free_android"):
+			var mobile=get_node_or_null("/root/AndroidAchievements")
+			if mobile!=null:mobile.send_message(message)
+		elif OS.get_environment("DKONG_ACH_BRIDGE")=="1":print("DKACH:"+JSON.stringify(message))
 	for argument in OS.get_cmdline_user_args():
 		if argument in ["--self-test","--demo"] or argument.begins_with("--stage="):achievements.assisted("debug")
 	DisplayServer.window_set_title("Donkey Kong "+RELEASE_VERSION)
@@ -428,6 +431,7 @@ func _on_pad_connection(device: int, connected: bool) -> void:
 	if was_active and not connected and mode=="play":paused=true
 
 func start_game() -> void:
+	if OS.has_feature("rom_free_android"):Engine.set_meta("dk_credit_started",true)
 	achievements.new_credit()
 	stage = 0
 	level = 1
