@@ -1,6 +1,6 @@
 # Donkey Kong Arcade PC-Port by edremix
 
-<a href="https://recomplauncher.com"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
+<a href="https://recomplauncher.com/game/donkey-kong-arcade-pc-port"><picture><source media="(prefers-color-scheme: dark)" srcset="https://recomplauncher.com/assets/press/launcher/badge-light.svg"><img alt="Get it on RecompLauncher" src="https://recomplauncher.com/assets/press/launcher/badge-dark.svg" height="48"></picture></a>
 
 ROM-free public edition, version 1.1.0. An independent Godot reimplementation, not an emulator.
 
@@ -16,7 +16,7 @@ This repository and its release contain **no ROM archives, ROM chips, pre-extrac
 
 ## Android 1.1.0
 
-Download the ROM-free **android-universal.apk** from the [Android release](https://github.com/edremix/Donkey-Kong-Arcade-PC-Port/releases/tag/v1.1.0-android). Android 10+, ARM64 or x86_64. Choose your supported US dkong.zip in the system picker on first launch; all conversion happens on the device. Portrait, Bluetooth gamepads, touch controls, rewind and save states are retained. The app includes the same draft Recomp Achievements events; online activation still requires set approval. [Installation](docs/ANDROID-INSTALLATION.md) · [Setup and build](docs/ANDROID-SETUP.md). Device installation/picker/Bluetooth tests were not performed because no Android device was attached.
+Download the ROM-free **DonkeyKong-v1.1.0-android-universal.apk** from the [joint Windows and Android v1.1.0 release](https://github.com/edremix/Donkey-Kong-Arcade-PC-Port/releases/tag/v1.1.0). Android 10+, ARM64 or x86_64. Choose your supported US dkong.zip in the system picker on first launch; all conversion happens on the device. Portrait, Bluetooth gamepads, touch controls, rewind and save states are retained. The app includes the same draft Recomp Achievements events; online activation still requires set approval. [Installation](docs/ANDROID-INSTALLATION.md) · [Setup and build](docs/ANDROID-SETUP.md). Device installation/picker/Bluetooth tests were not performed because no Android device was attached.
 
 ## Recomp Achievements
 
